@@ -1,0 +1,59 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Shops & Tourism</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="search-section">
+    <ion-searchbar [(ngModel)]="searchQuery" (ionChange)="search()" placeholder="Search places..."></ion-searchbar>
+  </div>
+
+  <div class="category-filters">
+    <ion-chip [color]="selectedCategory === c.value ? 'primary' : 'medium'" 
+              *ngFor="let c of categories" 
+              (click)="filterByCategory(c.value)">
+      {{ c.label }}
+    </ion-chip>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+  } @else {
+    <div class="places-list">
+      @for (place of filteredPlaces; track place.id) {
+        <ion-card (click)="viewPlace(place.id)" class="place-card">
+          <div class="place-image" [style.backgroundImage]="place.images?.length ? 'url(' + place.images[0] + ')' : ''">
+            <div class="category-badge">
+              <ion-icon [name]="getCategoryIcon(place.category)"></ion-icon>
+              {{ place.category }}
+            </div>
+          </div>
+          <ion-card-content>
+            <h3>{{ place.name }}</h3>
+            <p class="address">{{ place.address }}</p>
+            <div class="place-info">
+              <span class="rating">
+                <ion-icon name="star"></ion-icon>
+                {{ place.rating || 0 }}
+              </span>
+              <span class="price-range">
+                {{ getPriceRange(place.price_range) }}
+              </span>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      } @empty {
+        <div class="empty-state">
+          <ion-icon name="search"></ion-icon>
+          <p>No places found</p>
+        </div>
+      }
+    </div>
+  }
+</ion-content>

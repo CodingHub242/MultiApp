@@ -1,0 +1,63 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Handymen</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="applyAsHandyman()">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="category-filters">
+    <ion-chip (click)="filterByCategory('')" [color]="!selectedCategory ? 'primary' : 'medium'">All</ion-chip>
+    @for (cat of categories; track cat.key) {
+      <ion-chip (click)="filterByCategory(cat.key)" [color]="selectedCategory === cat.key ? 'primary' : 'medium'">
+        {{ cat.value }}
+      </ion-chip>
+    }
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+  } @else {
+    <div class="handymen-list">
+      @for (handyman of handymen; track handyman.id) {
+        <ion-card (click)="viewHandyman(handyman.id)" class="handyman-card">
+          <ion-card-content>
+            <div class="handyman-info">
+              <div class="avatar">
+                <ion-icon name="person"></ion-icon>
+              </div>
+              <div class="details">
+                <h3>{{ handyman.user?.name }}</h3>
+                <p class="category">{{ handyman.category }}</p>
+                <p class="location">{{ handyman.location }}</p>
+              </div>
+            </div>
+            <div class="stats">
+              <span class="rating">
+                <ion-icon name="star"></ion-icon>
+                {{ handyman.rating || 0 }}
+              </span>
+              @if (handyman.hourly_rate) {
+                <span class="rate">₵{{ handyman.hourly_rate }}/hr</span>
+              }
+            </div>
+          </ion-card-content>
+        </ion-card>
+      } @empty {
+        <div class="empty-state">
+          <ion-icon name="build"></ion-icon>
+          <p>No handymen found</p>
+        </div>
+      }
+    </div>
+  }
+</ion-content>

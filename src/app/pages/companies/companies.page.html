@@ -1,0 +1,41 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Construction & Decoration</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (isLoading) {
+    <div class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+  } @else {
+    <div class="companies-list">
+      @for (company of companies; track company.id) {
+        <ion-card (click)="viewCompany(company.id)" class="company-card">
+          <ion-card-content>
+            <h3>{{ company.name }}</h3>
+            <div class="categories">
+              @for (cat of company.categories; track cat) {
+                <ion-chip size="small">{{ cat }}</ion-chip>
+              }
+            </div>
+            <p class="address">{{ company.address }}</p>
+            <div class="rating">
+              <ion-icon name="star"></ion-icon>
+              {{ company.rating || 0 }}
+            </div>
+          </ion-card-content>
+        </ion-card>
+      } @empty {
+        <div class="empty-state">
+          <ion-icon name="business"></ion-icon>
+          <p>No companies found</p>
+        </div>
+      }
+    </div>
+  }
+</ion-content>

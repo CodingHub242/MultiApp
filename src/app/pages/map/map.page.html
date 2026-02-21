@@ -1,0 +1,56 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="tertiary">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Explore Map</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="getUserLocation()">
+        <ion-icon slot="icon-only" name="locate"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="map-placeholder">
+    <ion-icon name="map" size="large"></ion-icon>
+    <p>Google Maps Integration</p>
+    <span>Configure your Google Maps API key in environment.ts</span>
+  </div>
+
+  <div class="nearby-places">
+    <h3>Nearby Places</h3>
+    @if (isLoading) {
+      <ion-spinner name="crescent"></ion-spinner>
+    } @else {
+      @for (place of places; track place.id) {
+        <ion-card class="place-item">
+          <ion-card-content>
+            <div class="place-icon" [style.background]="getCategoryColor(place.category)">
+              <ion-icon [name]="getCategoryIcon(place.category)"></ion-icon>
+            </div>
+            <div class="place-details">
+              <h4>{{ place.name }}</h4>
+              <p>{{ place.address }}</p>
+            </div>
+            <ion-button fill="clear" [routerLink]="['/places', place.id]">
+              <ion-icon slot="icon-only" name="chevron-forward"></ion-icon>
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      } @empty {
+        <p class="no-places">No nearby places found</p>
+      }
+    }
+  </div>
+
+  <div class="rewards-info">
+    <ion-card color="success">
+      <ion-card-content>
+        <h3><ion-icon name="gift"></ion-icon> Earn Rewards</h3>
+        <p>Visit partner locations and earn 10 Cedis! (3x daily)</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

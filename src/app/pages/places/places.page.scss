@@ -1,0 +1,98 @@
+.search-section {
+  padding: 16px;
+  background: var(--ion-color-light);
+}
+
+.category-filters {
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px;
+  overflow-x: auto;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+.places-list {
+  padding: 16px;
+}
+
+.place-card {
+  margin-bottom: 16px;
+  border-radius: 12px;
+}
+
+.place-image {
+  height: 150px;
+  background-color: var(--ion-color-light);
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.category-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.category-badge ion-icon {
+  font-size: 14px;
+}
+
+.place-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.place-card .address {
+  font-size: 14px;
+  color: var(--ion-color-medium);
+  margin: 0 0 8px;
+}
+
+.place-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #ffc107;
+}
+
+.rating ion-icon {
+  font-size: 16px;
+}
+
+.price-range {
+  color: var(--ion-color-success);
+  font-weight: 600;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px;
+  color: var(--ion-color-medium);
+}
+
+.empty-state ion-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}

@@ -1,0 +1,79 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      <ion-icon name="apps"></ion-icon> MULTI App
+    </ion-title>
+    <ion-buttons slot="end">
+      @if (isAuthenticated) {
+        <ion-button (click)="goToProfile()">
+          <ion-icon slot="icon-only" name="person"></ion-icon>
+        </ion-button>
+      } @else {
+        <ion-button routerLink="/login">
+          <ion-icon slot="icon-only" name="log-in"></ion-icon>
+        </ion-button>
+      }
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="welcome-section">
+    <h1>Welcome to MULTI</h1>
+    <p>Your one-stop app for everything</p>
+  </div>
+
+  <div class="categories-grid">
+    @for (category of categories; track category.route) {
+      <ion-card (click)="navigateTo(category.route)" class="category-card" [attr.color]="category.color">
+        <ion-card-content>
+          <ion-icon [name]="category.icon" size="large"></ion-icon>
+          <h3>{{ category.title }}</h3>
+          <p>{{ category.subtitle }}</p>
+        </ion-card-content>
+      </ion-card>
+    }
+  </div>
+
+  <div class="info-section">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Earn Rewards</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Visit partner locations and earn 10 Cedis rewards! Up to 3 locations per day.</p>
+        <ion-button expand="block" routerLink="/map">
+          <ion-icon slot="start" name="map"></ion-icon>
+          Explore Map
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Discounted Tickets</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Get up to 50% off on selected event tickets with MULTI!</p>
+        <ion-button expand="block" routerLink="/events" color="danger">
+          <ion-icon slot="start" name="ticket"></ion-icon>
+          View Events
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  @if (!isAuthenticated) {
+    <div class="auth-prompt">
+      <ion-card>
+        <ion-card-content>
+          <h3>Join MULTI Today</h3>
+          <p>Create an account to access all features</p>
+          <ion-button expand="block" routerLink="/register">
+            Sign Up Free
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  }
+</ion-content>

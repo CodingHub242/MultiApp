@@ -1,0 +1,76 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ place?.name || 'Place Details' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (isLoading) {
+    <div class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+  } @else if (place) {
+    <div class="place-header" [style.backgroundImage]="place.images?.length ? 'url(' + place.images[0] + ')' : ''">
+      <div class="header-overlay">
+        <h1>{{ place.name }}</h1>
+        <span class="category">{{ place.category }}</span>
+      </div>
+    </div>
+
+    <div class="place-details">
+      <div class="detail-row">
+        <ion-icon name="location"></ion-icon>
+        <span>{{ place.address }}</span>
+      </div>
+
+      @if (place.phone) {
+        <div class="detail-row">
+          <ion-icon name="call"></ion-icon>
+          <span>{{ place.phone }}</span>
+        </div>
+      }
+
+      @if (place.website) {
+        <div class="detail-row">
+          <ion-icon name="globe"></ion-icon>
+          <a [href]="place.website" target="_blank">{{ place.website }}</a>
+        </div>
+      }
+
+      <div class="price-rating">
+        <div class="price">
+          <span class="label">Price Range:</span>
+          <span class="value">{{ getPriceRange(place.price_range) }}</span>
+        </div>
+        <div class="rating">
+          <ion-icon name="star"></ion-icon>
+          <span>{{ place.rating || 0 }}</span>
+        </div>
+      </div>
+
+      @if (place.description) {
+        <div class="description">
+          <h3>Description</h3>
+          <p>{{ place.description }}</p>
+        </div>
+      }
+
+      <ion-button expand="block" (click)="goToMap()" color="primary">
+        <ion-icon slot="start" name="navigate"></ion-icon>
+        Get Directions
+      </ion-button>
+
+      <div class="reward-info">
+        <ion-card color="success">
+          <ion-card-content>
+            <h3><ion-icon name="gift"></ion-icon> Earn Rewards</h3>
+            <p>Visit this location and earn 10 Cedis! (3x daily)</p>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+  }
+</ion-content>

@@ -1,0 +1,56 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="danger">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Events</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="filter-section">
+    <ion-button [fill]="showDiscountsOnly ? 'solid' : 'outline'" (click)="toggleDiscounts()" color="success">
+      <ion-icon slot="start" name="pricetag"></ion-icon>
+      Discounts Only
+    </ion-button>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+  } @else {
+    <div class="events-list">
+      @for (event of events; track event.id) {
+        <ion-card (click)="viewEvent(event.id)" class="event-card">
+          <div class="event-image" [style.backgroundImage]="event.image ? 'url(' + event.image + ')' : ''">
+            @if (event.discount_price) {
+              <div class="discount-badge">
+                -{{ getDiscountPercentage(event.ticket_price, event.discount_price) }}%
+              </div>
+            }
+          </div>
+          <ion-card-content>
+            <h3>{{ event.name }}</h3>
+            <p class="venue"><ion-icon name="location"></ion-icon> {{ event.venue }}</p>
+            <p class="date"><ion-icon name="calendar"></ion-icon> {{ event.date }} at {{ event.time }}</p>
+            <div class="price-section">
+              @if (event.discount_price) {
+                <span class="original-price">₵{{ event.ticket_price }}</span>
+                <span class="discount-price">₵{{ event.discount_price }}</span>
+              } @else {
+                <span class="price">₵{{ event.ticket_price }}</span>
+              }
+              <span class="tickets-left">{{ event.available_tickets }} left</span>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      } @empty {
+        <div class="empty-state">
+          <ion-icon name="ticket"></ion-icon>
+          <p>No events available</p>
+        </div>
+      }
+    </div>
+  }
+</ion-content>

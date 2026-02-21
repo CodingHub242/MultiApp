@@ -1,0 +1,94 @@
+.map-placeholder {
+  height: 300px;
+  background: var(--ion-color-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--ion-color-medium);
+}
+
+.map-placeholder ion-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+.map-placeholder p {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.map-placeholder span {
+  font-size: 12px;
+}
+
+.nearby-places {
+  padding: 16px;
+}
+
+.nearby-places h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.place-item {
+  margin-bottom: 8px;
+}
+
+.place-item ion-card-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+.place-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ion-color-light);
+}
+
+.place-icon ion-icon {
+  font-size: 24px;
+}
+
+.place-details {
+  flex: 1;
+}
+
+.place-details h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.place-details p {
+  font-size: 12px;
+  color: var(--ion-color-medium);
+  margin: 4px 0 0;
+}
+
+.no-places {
+  text-align: center;
+  color: var(--ion-color-medium);
+  padding: 24px;
+}
+
+.rewards-info {
+  padding: 16px;
+}
+
+.rewards-info h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}

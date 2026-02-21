@@ -1,0 +1,83 @@
+.welcome-section {
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--ion-color-primary), var(--ion-color-primary-tint));
+  color: white;
+}
+
+.welcome-section h1 {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.welcome-section p {
+  font-size: 16px;
+  opacity: 0.9;
+  margin-top: 8px;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 16px;
+}
+
+.category-card {
+  margin: 0;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.category-card:active {
+  transform: scale(0.98);
+}
+
+.category-card ion-card-content {
+  text-align: center;
+  padding: 20px;
+}
+
+.category-card ion-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+  color: var(--ion-color-primary);
+}
+
+.category-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 8px 0 4px;
+  color: var(--ion-color-dark);
+}
+
+.category-card p {
+  font-size: 12px;
+  color: var(--ion-color-medium);
+  margin: 0;
+}
+
+.info-section {
+  padding: 16px;
+}
+
+.info-section ion-card {
+  margin-bottom: 16px;
+}
+
+.auth-prompt {
+  padding: 16px;
+}
+
+.auth-prompt h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.auth-prompt p {
+  color: var(--ion-color-medium);
+  margin-bottom: 16px;
+}

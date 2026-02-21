@@ -1,0 +1,63 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (isLoading) {
+    <div class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+  } @else if (user) {
+    <div class="profile-header">
+      <div class="avatar">
+        <ion-icon name="person"></ion-icon>
+      </div>
+      <h2>{{ user.name }}</h2>
+      <p>{{ user.email }}</p>
+    </div>
+
+    @if (rewards) {
+      <div class="rewards-card">
+        <ion-card color="success">
+          <ion-card-content>
+            <h3><ion-icon name="wallet"></ion-icon> Wallet Balance</h3>
+            <div class="balance">₵{{ rewards.total_earned || 0 }}</div>
+            <div class="stats">
+              <span>Today: ₵{{ rewards.today_earned || 0 }}</span>
+              <span>Visits: {{ rewards.today_visits || 0 }}/3</span>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    }
+
+    <div class="menu-section">
+      @for (item of menuItems; track item.route) {
+        <ion-item (click)="navigateTo(item.route)" button>
+          <ion-icon slot="start" [name]="item.icon"></ion-icon>
+          <ion-label>{{ item.title }}</ion-label>
+          <ion-icon slot="end" name="chevron-forward"></ion-icon>
+        </ion-item>
+      }
+    </div>
+
+    <div class="logout-section">
+      <ion-button expand="block" color="danger" (click)="logout()">
+        <ion-icon slot="start" name="log-out"></ion-icon>
+        Logout
+      </ion-button>
+    </div>
+  } @else {
+    <div class="guest-section">
+      <ion-icon name="person-circle" size="large"></ion-icon>
+      <h2>Welcome Guest</h2>
+      <p>Login to access all features</p>
+      <ion-button routerLink="/login">Login</ion-button>
+    </div>
+  }
+</ion-content>

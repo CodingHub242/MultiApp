@@ -1,0 +1,69 @@
+.login-container {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logo-section ion-icon {
+  font-size: 64px;
+  color: var(--ion-color-primary);
+}
+
+.logo-section h1 {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 16px 0 8px;
+  color: var(--ion-color-dark);
+}
+
+.logo-section p {
+  font-size: 16px;
+  color: var(--ion-color-medium);
+}
+
+.error-message {
+  background: var(--ion-color-danger-tint);
+  color: var(--ion-color-danger-contrast);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+ion-item {
+  --padding-start: 0;
+  margin-bottom: 8px;
+}
+
+ion-item ion-icon {
+  color: var(--ion-color-medium);
+}
+
+ion-button[type="submit"] {
+  margin-top: 16px;
+  height: 48px;
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.register-link p {
+  color: var(--ion-color-medium);
+}
